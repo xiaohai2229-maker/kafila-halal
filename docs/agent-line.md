@@ -24,7 +24,7 @@ Every reply carries `carrier`, `protocol`, `agent_line_connected`, `status` and 
 ```bash
 curl -s https://kafilahalal.com/api/mcp -H 'content-type: application/json' -d '{
   "jsonrpc":"2.0","id":1,"method":"tools/call",
-  "params":{"name":"line_book","arguments":{"name":"gao qun sheng","time":"2026-12-22T19:00","party_size":4,"lang":"zh"}}}'
+  "params":{"name":"line_book","arguments":{"name":"holy burger","time":"2026-12-22T19:00","party_size":4,"lang":"zh"}}}'
 ```
 
 ## The layers a carrier needs
