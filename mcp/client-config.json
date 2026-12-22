@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kafila-halal": {
+      "type": "http",
+      "url": "https://kafilahalal.com/api/mcp"
+    }
+  }
+}

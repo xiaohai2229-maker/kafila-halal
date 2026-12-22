@@ -1,0 +1,9 @@
+{
+  "name": "io.github.xiaohai2229-maker/kafila-halal",
+  "title": "Kafila halal index",
+  "description": "US-rooted halal restaurant data with halal level, certifier, source and date. Read-only, no key.",
+  "version": "1.0.0",
+  "websiteUrl": "https://kafilahalal.com/api.html",
+  "repository": { "url": "https://github.com/xiaohai2229-maker/kafila-halal", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://kafilahalal.com/api/mcp" }]
+}

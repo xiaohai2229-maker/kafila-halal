@@ -1,0 +1,191 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Kafila halal data API",
+  "version": "1.0.0",
+  "description": "Read-only US-rooted halal restaurant data with halal level, certifier, source and date (Kafila halal standard: https://kafilahalal.com/halal-standard.html). Halal status is not verified by Kafila unless level is 'verified'."
+ },
+ "servers": [
+  {
+   "url": "https://kafilahalal.com"
+  }
+ ],
+ "paths": {
+  "/api/shops": {
+   "get": {
+    "operationId": "searchHalalPlaces",
+    "summary": "Search halal places by words, area or dish (en/zh/ar)",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 50
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Places",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "results": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "address": {
+              "type": "string"
+             },
+             "phone": {
+              "type": "string"
+             },
+             "cuisine": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "dishes": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "halal": {
+              "type": "object",
+              "properties": {
+               "level": {
+                "type": "string"
+               },
+               "certifier": {
+                "type": "string"
+               },
+               "zabiha": {
+                "type": "string"
+               },
+               "alcohol": {
+                "type": "string"
+               },
+               "pork_on_premises": {
+                "type": "string"
+               },
+               "source_url": {
+                "type": "string"
+               },
+               "checked": {
+                "type": "string"
+               }
+              }
+             },
+             "page": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/halal": {
+   "get": {
+    "operationId": "getHalalStatus",
+    "summary": "Halal level, certifier, source and date for a place",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "name",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Status",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ask": {
+   "post": {
+    "operationId": "askHalalFood",
+    "summary": "Short answer with 1-3 places, written only from Kafila records",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "q": {
+          "type": "string"
+         },
+         "lang": {
+          "type": "string",
+          "enum": [
+           "en",
+           "zh",
+           "ar"
+          ]
+         }
+        },
+        "required": [
+         "q"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Answer",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
